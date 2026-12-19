@@ -1,0 +1,59 @@
+# The FarmEasy - Backend
+
+Backend API for **The FarmEasy**, a farm produce marketplace (final-year college project).
+
+## Tech Stack
+
+- Node.js + Express.js
+- MongoDB + Mongoose (connection prepared, models not yet implemented)
+- JWT and bcrypt will be added later for authentication
+
+## Getting Started
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Configure environment variables in `.env`:
+   - `PORT` - server port (default: 5000)
+   - `MONGODB_URI` - MongoDB connection string
+
+3. Run in development mode (auto-restarts on file changes):
+   ```bash
+   npm run dev
+   ```
+
+   Or run once without auto-restart:
+   ```bash
+   npm start
+   ```
+
+## Project Structure
+
+```
+backend/
+├── config/       # Configuration files (e.g., database connection)
+├── controllers/  # Route handler functions (business logic) - added later
+├── models/       # Mongoose data models (schemas) - added later
+├── routes/       # Express route definitions
+├── middleware/   # Custom Express middleware (e.g., auth) - added later
+├── .env          # Environment variables (not committed to git)
+├── .gitignore    # Files/folders ignored by git
+├── server.js     # Application entry point
+└── package.json  # Project metadata and dependencies
+```
+
+## Available Endpoints
+
+| Method | Endpoint        | Description                        |
+| ------ | --------------- | ---------------------------------- |
+| GET    | `/api/health`   | Health check - confirms server is running |
+
+## Notes
+
+- The database connection is prepared in `config/db.js` but will only attempt
+  to connect if `MONGODB_URI` is set. The server runs fine without MongoDB
+  for now.
+- JWT authentication and password hashing (bcrypt) will be implemented in a
+  later phase.
