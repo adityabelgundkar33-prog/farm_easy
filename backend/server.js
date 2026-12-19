@@ -3,6 +3,7 @@ require("dotenv").config(); // Load environment variables from .env
 const express = require("express");
 const connectDB = require("./config/db");
 const healthRoutes = require("./routes/health");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(express.json());
 
 // API routes
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
 // Global error handler - catches errors passed to next(error)
 // eslint-disable-next-line no-unused-vars

@@ -46,9 +46,14 @@ backend/
 
 ## Available Endpoints
 
-| Method | Endpoint        | Description                        |
-| ------ | --------------- | ---------------------------------- |
-| GET    | `/api/health`   | Health check - confirms server is running |
+| Method | Endpoint              | Description                              |
+| ------ | --------------------- | ---------------------------------------- |
+| GET    | `/api/health`         | Health check - confirms server is running |
+| POST   | `/api/auth/register`  | Register a new user (password is hashed) |
+| POST   | `/api/auth/login`     | Login - returns a JWT token              |
+
+Protected routes can use the `protect` middleware from
+`middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
 
 ## Notes
 
