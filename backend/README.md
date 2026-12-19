@@ -53,6 +53,11 @@ backend/
 | POST   | `/api/auth/login`     | Login - returns a JWT token              |
 | GET    | `/api/users/profile`  | Get own profile (JWT required)           |
 | PUT    | `/api/users/profile`  | Update own profile (JWT required)        |
+| POST   | `/api/equipment`      | Add equipment (equipment_owner only)     |
+| GET    | `/api/equipment`      | List all available equipment             |
+| GET    | `/api/equipment/:id`  | Get equipment details                    |
+| PUT    | `/api/equipment/:id`  | Update equipment (owner only)            |
+| DELETE | `/api/equipment/:id`  | Delete equipment (owner only)            |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
