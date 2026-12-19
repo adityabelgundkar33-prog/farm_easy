@@ -4,6 +4,7 @@ const express = require("express");
 const connectDB = require("./config/db");
 const healthRoutes = require("./routes/health");
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 // API routes
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 // Global error handler - catches errors passed to next(error)
 // eslint-disable-next-line no-unused-vars

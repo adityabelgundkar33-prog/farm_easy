@@ -51,6 +51,8 @@ backend/
 | GET    | `/api/health`         | Health check - confirms server is running |
 | POST   | `/api/auth/register`  | Register a new user (password is hashed) |
 | POST   | `/api/auth/login`     | Login - returns a JWT token              |
+| GET    | `/api/users/profile`  | Get own profile (JWT required)           |
+| PUT    | `/api/users/profile`  | Update own profile (JWT required)        |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
