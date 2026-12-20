@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f6f8f5;
+    color: #1f2721;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f6f8f5;
+    min-height: 100vh;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #2f5d34;
+    box-shadow: 0 0 0 2px rgba(47, 93, 52, 0.14);
+  }
+}
+
+@layer components {
+  .fe-card {
+    @apply bg-white border border-farm-cardBorder rounded-[12px];
+  }
+
+  .fe-btn-primary {
+    @apply inline-flex items-center justify-center bg-farm-green hover:bg-farm-greenHover text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .fe-btn-outline {
+    @apply inline-flex items-center justify-center bg-white hover:bg-farm-sageBg text-farm-green font-semibold text-sm px-5 py-2.5 rounded-lg border border-farm-inputBorder transition-colors cursor-pointer;
+  }
+
+  .fe-input {
+    @apply w-full bg-white border border-farm-inputBorder rounded-lg px-3.5 py-2.5 text-sm text-farm-text placeholder:text-[#96A098] transition-colors;
+  }
+}
