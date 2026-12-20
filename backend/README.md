@@ -63,6 +63,11 @@ backend/
 | GET    | `/api/labour/:id`     | Get labourer details                     |
 | PUT    | `/api/labour/:id`     | Update labour profile (owner only)       |
 | DELETE | `/api/labour/:id`     | Delete labour profile (owner only)       |
+| POST   | `/api/bookings`       | Create booking (equipment or labour)     |
+| GET    | `/api/bookings`       | My bookings (as booker or item owner)    |
+| GET    | `/api/bookings/:id`   | Get booking details                      |
+| PUT    | `/api/bookings/:id/status` | Accept/reject booking (item owner)  |
+| PUT    | `/api/bookings/:id/cancel` | Cancel booking (booker only)        |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
