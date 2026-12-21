@@ -1,4 +1,6 @@
 const GovernmentScheme = require("../models/GovernmentScheme");
+const User = require("../models/User");
+const Notification = require("../models/Notification");
 
 // Fields an admin can set when creating/updating a scheme
 const SCHEME_FIELDS = [
@@ -113,6 +115,25 @@ const createScheme = async (req, res) => {
     }
 
     const scheme = await GovernmentScheme.create(schemeData);
+
+    // Notify all registered farmers about the new scheme.
+    // Wrapped in try/catch so a notification failure never breaks scheme creation.
+    try {
+      const farmers = await User.find({ role: "farmer" }).select("_id");
+      if (farmers.length > 0) {
+        await Notification.insertMany(
+          farmers.map((farmer) => ({
+            user: farmer._id,
+            title: "New Government Scheme",
+            message: `A new government scheme "${scheme.schemeName}" is now available`,
+            type: "scheme",
+            relatedId: scheme._id,
+          }))
+        );
+      }
+    } catch (notifyError) {
+      console.error("Scheme notification failed:", notifyError.message);
+    }
 
     res.status(201).json({
       status: "success",

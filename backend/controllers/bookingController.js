@@ -1,6 +1,17 @@
 const Booking = require("../models/Booking");
 const Equipment = require("../models/Equipment");
 const Labour = require("../models/Labour");
+const { createNotification } = require("./notificationController");
+
+// Sends a notification without ever breaking the main operation.
+// Notification failures are logged but do not affect booking responses.
+const notify = async (payload) => {
+  try {
+    await createNotification(payload);
+  } catch (error) {
+    console.error("Notification failed:", error.message);
+  }
+};
 
 // Statuses that block the same item from being booked again
 const BLOCKING_STATUSES = ["Pending", "Accepted"];
@@ -131,6 +142,17 @@ const createBooking = async (req, res) => {
 
     const populated = await Booking.findById(booking._id).populate(POPULATE);
 
+    // Notify the equipment/labour owner about the new booking request
+    const itemName =
+      bookingType === "equipment" ? found.item.equipmentName : found.item.fullName;
+    await notify({
+      user: found.ownerId,
+      title: "New Booking Request",
+      message: `New ${bookingType} booking request for "${itemName}" (${start.toDateString()} to ${end.toDateString()})`,
+      type: "booking",
+      relatedId: booking._id,
+    });
+
     res.status(201).json({
       status: "success",
       message: "Booking created successfully",
@@ -235,7 +257,7 @@ const getBookingById = async (req, res) => {
 };
 
 // @route   PUT /api/bookings/:id/status
-// @desc    Accept or reject a booking (item owner only)
+// @desc    Accept, reject or complete a booking (item owner only)
 // @access  Private
 const updateBookingStatus = async (req, res) => {
   try {
@@ -247,24 +269,32 @@ const updateBookingStatus = async (req, res) => {
       return res.status(404).json({ status: "error", message: "Booking not found" });
     }
 
-    // Only the owner of the booked item can accept/reject
+    // Only the owner of the booked item can change the status
     if (!isItemOwner(booking, req.user.id)) {
       return res.status(403).json({
         status: "error",
-        message: "Only the item owner can accept or reject this booking",
+        message: "Only the item owner can update this booking",
       });
     }
 
     const { status } = req.body;
-    if (!["Accepted", "Rejected"].includes(status)) {
+    if (!["Accepted", "Rejected", "Completed"].includes(status)) {
       return res.status(400).json({
         status: "error",
-        message: "Status must be 'Accepted' or 'Rejected'",
+        message: "Status must be 'Accepted', 'Rejected' or 'Completed'",
       });
     }
 
-    // Can only respond to Pending bookings
-    if (booking.status !== "Pending") {
+    if (status === "Completed") {
+      // Completion is only allowed on an Accepted booking
+      if (booking.status !== "Accepted") {
+        return res.status(400).json({
+          status: "error",
+          message: "Booking must be Accepted before it can be completed",
+        });
+      }
+    } else if (booking.status !== "Pending") {
+      // Accept/Reject only allowed while Pending
       return res.status(400).json({
         status: "error",
         message: `Cannot change status - booking is already ${booking.status}`,
@@ -291,6 +321,24 @@ const updateBookingStatus = async (req, res) => {
 
     booking.status = status;
     await booking.save();
+
+    // Notify the farmer (the user who created the booking)
+    const itemName =
+      booking.bookingType === "equipment"
+        ? booking.equipment.equipmentName
+        : booking.labour.fullName;
+    const messages = {
+      Accepted: `Your booking for "${itemName}" has been accepted`,
+      Rejected: `Your booking for "${itemName}" has been rejected`,
+      Completed: `Your booking for "${itemName}" has been completed`,
+    };
+    await notify({
+      user: booking.farmer,
+      title: `Booking ${status}`,
+      message: messages[status],
+      type: "booking",
+      relatedId: booking._id,
+    });
 
     const populated = await Booking.findById(booking._id).populate(POPULATE);
 
@@ -339,6 +387,24 @@ const cancelBooking = async (req, res) => {
 
     booking.status = "Cancelled";
     await booking.save();
+
+    // Notify the equipment/labour owner that the booking was cancelled
+    const itemId =
+      booking.bookingType === "equipment" ? booking.equipment : booking.labour;
+    const found = await getItem(booking.bookingType, itemId);
+    if (found && found.ownerId) {
+      const itemName =
+        booking.bookingType === "equipment"
+          ? found.item.equipmentName
+          : found.item.fullName;
+      await notify({
+        user: found.ownerId,
+        title: "Booking Cancelled",
+        message: `A booking for your ${booking.bookingType} "${itemName}" was cancelled by the farmer`,
+        type: "booking",
+        relatedId: booking._id,
+      });
+    }
 
     res.status(200).json({
       status: "success",

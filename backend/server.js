@@ -10,6 +10,7 @@ const labourRoutes = require("./routes/labourRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const weatherRoutes = require("./routes/weatherRoutes");
 const schemeRoutes = require("./routes/schemeRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use("/api/labour", labourRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/weather", weatherRoutes);
 app.use("/api/schemes", schemeRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Global error handler - catches errors passed to next(error)
 // eslint-disable-next-line no-unused-vars

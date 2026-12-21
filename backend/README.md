@@ -75,6 +75,11 @@ backend/
 | POST   | `/api/schemes`          | Create scheme (admin only)             |
 | PUT    | `/api/schemes/:id`      | Update scheme (admin only)             |
 | DELETE | `/api/schemes/:id`      | Delete scheme (admin only)             |
+| GET    | `/api/notifications`    | List my notifications (`?unread=true`) |
+| GET    | `/api/notifications/unread-count` | Unread notification count    |
+| PUT    | `/api/notifications/:id/read` | Mark one notification read      |
+| PUT    | `/api/notifications/read-all` | Mark all notifications read    |
+| DELETE | `/api/notifications/:id` | Delete a notification                |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
