@@ -70,6 +70,11 @@ backend/
 | PUT    | `/api/bookings/:id/cancel` | Cancel booking (booker only)        |
 | GET    | `/api/weather/current?city=` | Current weather for a city       |
 | GET    | `/api/weather/forecast?city=` | 5-day forecast for a city       |
+| GET    | `/api/schemes`          | List active schemes (`?search=`, `?category=`, `?state=`) |
+| GET    | `/api/schemes/:id`      | Get scheme details                     |
+| POST   | `/api/schemes`          | Create scheme (admin only)             |
+| PUT    | `/api/schemes/:id`      | Update scheme (admin only)             |
+| DELETE | `/api/schemes/:id`      | Delete scheme (admin only)             |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).

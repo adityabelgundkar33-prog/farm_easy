@@ -30,4 +30,19 @@ const protect = (req, res, next) => {
   }
 };
 
-module.exports = { protect };
+// Middleware that checks whether the logged-in user has one of the allowed roles.
+// Must be used AFTER protect (which sets req.user).
+// Usage: router.post("/", protect, authorize("admin"), controller)
+const authorize = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({
+        status: "error",
+        message: "You do not have permission to perform this action",
+      });
+    }
+    next();
+  };
+};
+
+module.exports = { protect, authorize };
