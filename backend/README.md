@@ -68,6 +68,8 @@ backend/
 | GET    | `/api/bookings/:id`   | Get booking details                      |
 | PUT    | `/api/bookings/:id/status` | Accept/reject booking (item owner)  |
 | PUT    | `/api/bookings/:id/cancel` | Cancel booking (booker only)        |
+| GET    | `/api/weather/current?city=` | Current weather for a city       |
+| GET    | `/api/weather/forecast?city=` | 5-day forecast for a city       |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
