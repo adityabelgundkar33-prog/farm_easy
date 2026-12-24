@@ -80,6 +80,17 @@ backend/
 | PUT    | `/api/notifications/:id/read` | Mark one notification read      |
 | PUT    | `/api/notifications/read-all` | Mark all notifications read    |
 | DELETE | `/api/notifications/:id` | Delete a notification                |
+| GET    | `/api/information`       | List articles (farmers: published only; `?search=`, `?category=`) |
+| GET    | `/api/information/:id`   | Get article (published only for non-admins) |
+| POST   | `/api/information`       | Create article (admin only)         |
+| PUT    | `/api/information/:id`   | Update article (admin only)         |
+| DELETE | `/api/information/:id`   | Delete article (admin only)         |
+| POST   | `/api/disease-detection` | Submit plant image for detection    |
+| GET    | `/api/disease-detection` | My detection reports (`?status=`)   |
+| GET    | `/api/disease-detection/:id` | Get own report                  |
+| DELETE | `/api/disease-detection/:id` | Delete own report               |
+| PUT    | `/api/disease-detection/:id/request-review` | Request expert review |
+| PUT    | `/api/disease-detection/:id/review` | Add expert notes (admin) |
 
 Protected routes can use the `protect` middleware from
 `middleware/authMiddleware.js` (expects `Authorization: Bearer <token>`).
