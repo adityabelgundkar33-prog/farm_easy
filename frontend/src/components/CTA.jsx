@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 function CTA() {
   return (
@@ -31,13 +32,13 @@ function CTA() {
           Join thousands of farmers who trust FarmEasy for equipment, labour,
           weather, disease detection and government schemes.
         </p>
-        <a
-          href="#login"
+        <Link
+          to="/register"
           className="group mt-10 inline-flex items-center gap-2 rounded-full bg-white px-10 py-4 text-sm font-bold text-green-900 shadow-xl transition-all hover:bg-green-50"
         >
           Get Started — It's Free
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </a>
+        </Link>
       </motion.div>
     </section>
   )

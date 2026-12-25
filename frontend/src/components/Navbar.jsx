@@ -61,8 +61,8 @@ function Navbar() {
 
         {/* Desktop buttons */}
         <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="#login"
+          <Link
+            to="/login"
             className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
               scrolled
                 ? 'text-green-800 hover:bg-green-50'
@@ -70,13 +70,13 @@ function Navbar() {
             }`}
           >
             Login
-          </a>
-          <a
-            href="#get-started"
+          </Link>
+          <Link
+            to="/register"
             className="rounded-full bg-green-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700"
           >
             Get Started
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -107,18 +107,18 @@ function Navbar() {
               </li>
             ))}
             <li className="mt-2 flex gap-3">
-              <a
-                href="#login"
+              <Link
+                to="/login"
                 className="flex-1 rounded-full border border-green-700 px-5 py-2.5 text-center text-sm font-semibold text-green-800"
               >
                 Login
-              </a>
-              <a
-                href="#get-started"
+              </Link>
+              <Link
+                to="/register"
                 className="flex-1 rounded-full bg-green-600 px-5 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Get Started
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
