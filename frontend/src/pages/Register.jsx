@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { UserPlus, Loader2, AlertCircle } from 'lucide-react'
 import AuthLayout from '../components/auth/AuthLayout'
 import PasswordInput from '../components/auth/PasswordInput'
 import { inputClass, labelClass, errorClass } from '../components/auth/formStyles'
+import { useAuth } from '../context/AuthContext'
 
 // Roles supported by the backend User model.
 // 'admin' is intentionally NOT offered - admins are created separately.
@@ -26,6 +27,9 @@ function Register() {
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
+  const [apiError, setApiError] = useState('')
+  const { register } = useAuth()
+  const navigate = useNavigate()
 
   const update = (e) => {
     const { name, value } = e.target
@@ -57,10 +61,22 @@ function Register() {
 
     setLoading(true)
     setNotice('')
+    setApiError('')
     try {
-      // UI only for now - backend register API will be connected in the next task
-      // await api.post('/auth/register', { ...form })
-      setNotice('Registration is not connected to the backend yet — this is a UI preview.')
+      await register({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim() || undefined,
+        password: form.password,
+        role: form.role,
+        address: form.address.trim() || undefined,
+      })
+      // Backend register does not return a token - send user to login
+      navigate('/login', { state: { registered: true } })
+    } catch (err) {
+      setApiError(
+        err.response?.data?.message || 'Registration failed. Please try again.'
+      )
     } finally {
       setLoading(false)
     }
@@ -195,6 +211,14 @@ function Register() {
           />
           {errors.confirmPassword && <p className={errorClass}>{errors.confirmPassword}</p>}
         </div>
+
+        {/* API error banner */}
+        {apiError && (
+          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            {apiError}
+          </div>
+        )}
 
         {/* Notice */}
         {notice && (

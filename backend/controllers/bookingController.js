@@ -16,11 +16,21 @@ const notify = async (payload) => {
 // Statuses that block the same item from being booked again
 const BLOCKING_STATUSES = ["Pending", "Accepted"];
 
-// Populate paths used when returning booking data
+// Populate paths used when returning booking data.
+// equipment.owner / labour.owner are populated one level deeper so the
+// frontend can display the item owner's name and phone.
 const POPULATE = [
   { path: "farmer", select: "fullName email phone" },
-  { path: "equipment", select: "equipmentName pricePerDay location owner" },
-  { path: "labour", select: "fullName dailyWage location skills owner" },
+  {
+    path: "equipment",
+    select: "equipmentName pricePerDay location owner",
+    populate: { path: "owner", select: "fullName phone" },
+  },
+  {
+    path: "labour",
+    select: "fullName dailyWage location skills owner",
+    populate: { path: "owner", select: "fullName phone" },
+  },
 ];
 
 // Fetch the booked item (equipment or labour) and its daily rate + owner
@@ -33,11 +43,13 @@ const getItem = async (bookingType, itemId) => {
   return item ? { item, rate: item.dailyWage, ownerId: item.owner } : null;
 };
 
-// Check whether the logged-in user owns the booked item
+// Check whether the logged-in user owns the booked item.
+// owner may be a raw ObjectId or a populated User document.
 const isItemOwner = (booking, userId) => {
-  const ownerId = booking.bookingType === "equipment"
+  const ownerRef = booking.bookingType === "equipment"
     ? booking.equipment && booking.equipment.owner
     : booking.labour && booking.labour.owner;
+  const ownerId = ownerRef && (ownerRef._id || ownerRef);
   return ownerId && ownerId.toString() === userId;
 };
 
@@ -176,34 +188,57 @@ const createBooking = async (req, res) => {
 
 // @route   GET /api/bookings
 // @desc    Get bookings created by the user OR bookings for items they own
+//         Query params: ?role=booker|owner (default: both), ?type=equipment|labour, ?status=<status>
 // @access  Private
 const getMyBookings = async (req, res) => {
   try {
+    const { role, type, status } = req.query;
+
+    if (role && !["booker", "owner", "all"].includes(role)) {
+      return res.status(400).json({ status: "error", message: "role must be 'booker', 'owner' or 'all'" });
+    }
+    if (type && !["equipment", "labour"].includes(type)) {
+      return res.status(400).json({ status: "error", message: "type must be 'equipment' or 'labour'" });
+    }
+    const validStatuses = ["Pending", "Accepted", "Rejected", "Completed", "Cancelled"];
+    if (status && !validStatuses.includes(status)) {
+      return res.status(400).json({ status: "error", message: `status must be one of: ${validStatuses.join(", ")}` });
+    }
+
+    const wantBooker = !role || role === "booker" || role === "all";
+    const wantOwner = !role || role === "owner" || role === "all";
+
     // Find bookings where user is the booker OR the item owner
     const [asFarmer, equipmentItems, labourItems] = await Promise.all([
-      Booking.find({ farmer: req.user.id }),
-      Equipment.find({ owner: req.user.id }).select("_id"),
-      Labour.find({ owner: req.user.id }).select("_id"),
+      wantBooker ? Booking.find({ farmer: req.user.id }) : Promise.resolve([]),
+      wantOwner ? Equipment.find({ owner: req.user.id }).select("_id") : Promise.resolve([]),
+      wantOwner ? Labour.find({ owner: req.user.id }).select("_id") : Promise.resolve([]),
     ]);
 
     const equipmentIds = equipmentItems.map((e) => e._id);
     const labourIds = labourItems.map((l) => l._id);
 
-    const asOwner = await Booking.find({
-      $or: [
-        { equipment: { $in: equipmentIds } },
-        { labour: { $in: labourIds } },
-      ],
-    });
+    const asOwner = wantOwner
+      ? await Booking.find({
+          $or: [
+            { equipment: { $in: equipmentIds } },
+            { labour: { $in: labourIds } },
+          ],
+        })
+      : [];
 
     // Merge and de-duplicate
     const seen = new Set();
-    const all = [...asFarmer, ...asOwner].filter((b) => {
+    let all = [...asFarmer, ...asOwner].filter((b) => {
       const key = b._id.toString();
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
+
+    // Apply optional type/status filters
+    if (type) all = all.filter((b) => b.bookingType === type);
+    if (status) all = all.filter((b) => b.status === status);
 
     const populated = await Booking.populate(all, POPULATE);
     populated.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -383,6 +418,19 @@ const cancelBooking = async (req, res) => {
         status: "error",
         message: `Cannot cancel a booking that is ${booking.status}`,
       });
+    }
+
+    // Optional cancellation reason provided by the booker
+    const { reason } = req.body || {};
+    if (reason !== undefined && reason !== null) {
+      const trimmed = String(reason).trim();
+      if (trimmed.length > 500) {
+        return res.status(400).json({
+          status: "error",
+          message: "Cancellation reason cannot exceed 500 characters",
+        });
+      }
+      booking.cancellationReason = trimmed || null;
     }
 
     booking.status = "Cancelled";

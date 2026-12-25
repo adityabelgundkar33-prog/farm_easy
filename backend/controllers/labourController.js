@@ -73,14 +73,17 @@ const createLabour = async (req, res) => {
 };
 
 // @route   GET /api/labour
-// @desc    Get all available labourers (optional ?location= filter)
+// @desc    Get all available labourers (optional ?location= filter, ?mine=true for own profile)
 // @access  Private
 const getAllLabour = async (req, res) => {
   try {
-    const filter = { availability: true };
+    // ?mine=true lets a labourer fetch their own profile even when
+    // availability is false (default listing only shows available workers).
+    const mine = req.query.mine === "true";
+    const filter = mine ? { owner: req.user.id } : { availability: true };
 
     // Location-based filtering: ?location=Pune (case-insensitive partial match)
-    if (req.query.location) {
+    if (!mine && req.query.location) {
       filter.location = { $regex: req.query.location, $options: "i" };
     }
 

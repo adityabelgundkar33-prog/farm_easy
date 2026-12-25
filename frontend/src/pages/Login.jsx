@@ -1,15 +1,19 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { LogIn, Loader2, AlertCircle } from 'lucide-react'
 import AuthLayout from '../components/auth/AuthLayout'
 import PasswordInput from '../components/auth/PasswordInput'
 import { inputClass, labelClass, errorClass } from '../components/auth/formStyles'
+import { useAuth } from '../context/AuthContext'
 
 function Login() {
   const [form, setForm] = useState({ email: '', password: '', remember: false })
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [notice, setNotice] = useState('')
+  const [apiError, setApiError] = useState('')
+  const { login } = useAuth()
+  const navigate = useNavigate()
 
   const update = (e) => {
     const { name, value, type, checked } = e.target
@@ -34,10 +38,14 @@ function Login() {
 
     setLoading(true)
     setNotice('')
+    setApiError('')
     try {
-      // UI only for now - backend login API will be connected in the next task
-      // await api.post('/auth/login', { email: form.email, password: form.password })
-      setNotice('Login is not connected to the backend yet — this is a UI preview.')
+      const user = await login(form.email.trim(), form.password)
+      navigate(`/dashboard/${user.role}`)
+    } catch (err) {
+      setApiError(
+        err.response?.data?.message || 'Login failed. Please check your credentials.'
+      )
     } finally {
       setLoading(false)
     }
@@ -99,7 +107,15 @@ function Login() {
           Remember me
         </label>
 
-        {/* Notice / error banner */}
+        {/* API error banner */}
+        {apiError && (
+          <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            {apiError}
+          </div>
+        )}
+
+        {/* Notice */}
         {notice && (
           <div className="flex items-start gap-2 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />

@@ -64,11 +64,16 @@ const createEquipment = async (req, res) => {
 };
 
 // @route   GET /api/equipment
-// @desc    Get all available equipment
+// @desc    Get all available equipment (?mine=true returns the caller's own items, all statuses)
 // @access  Private
 const getAllEquipment = async (req, res) => {
   try {
-    const equipment = await Equipment.find({ availability: true })
+    // ?mine=true lets an owner see their own equipment including unavailable
+    // items. Default behaviour is unchanged: only available items are listed.
+    const mine = req.query.mine === "true";
+    const filter = mine ? { owner: req.user.id } : { availability: true };
+
+    const equipment = await Equipment.find(filter)
       .populate("owner", "fullName phone") // show owner name/phone, not sensitive fields
       .sort({ createdAt: -1 }); // newest first
 

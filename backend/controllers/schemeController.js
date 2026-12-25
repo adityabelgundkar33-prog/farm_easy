@@ -42,7 +42,14 @@ const validateScheme = (body, isUpdate = false) => {
 // @access  Private (any logged-in user)
 const getSchemes = async (req, res) => {
   try {
-    const filter = { isActive: true };
+    const filter = {};
+
+    // By default only active schemes are returned. Admins can pass
+    // ?all=true to also see inactive schemes for management purposes.
+    const includeInactive = req.user.role === "admin" && req.query.all === "true";
+    if (!includeInactive) {
+      filter.isActive = true;
+    }
 
     // Search by scheme name (case-insensitive partial match)
     if (req.query.search) {

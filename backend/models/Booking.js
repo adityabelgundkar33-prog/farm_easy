@@ -47,6 +47,12 @@ const bookingSchema = new mongoose.Schema(
       },
       default: "Pending",
     },
+    cancellationReason: {
+      type: String,
+      default: null,
+      maxlength: [500, "Cancellation reason cannot exceed 500 characters"],
+      trim: true,
+    },
   },
   {
     timestamps: true,
