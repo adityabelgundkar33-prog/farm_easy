@@ -10,7 +10,7 @@ import Footer from '../components/Footer'
 
 function Home() {
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-white font-sans text-forest-950 selection:bg-sprout-200 selection:text-forest-950">
       <Navbar />
       <main>
         <Hero />

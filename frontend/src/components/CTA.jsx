@@ -1,44 +1,68 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import ctaHarvest from '../assets/cta-harvest.jpg'
 
 function CTA() {
   return (
     <section
       id="get-started"
-      className="relative overflow-hidden bg-green-900 py-24"
+      className="relative overflow-hidden bg-forest-950 py-24 md:py-28"
     >
-      {/* Decorative background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-20"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=80')",
-        }}
+      {/* Authentic terraced Indian fields background */}
+      <img
+        src={ctaHarvest}
+        alt="Aerial view of sunlit green terraced Indian agricultural fields at dawn"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-green-950/80 to-green-900/60" />
+      <div
+        className="absolute inset-0 bg-forest-950/75"
+        aria-hidden="true"
+      />
+      <div
+        className="bg-contour-dark pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.65 }}
         className="relative z-10 mx-auto max-w-3xl px-6 text-center"
       >
-        <h2 className="text-4xl font-bold text-white md:text-6xl">
+        <div className="mx-auto mb-5 flex w-fit items-center gap-3">
+          <span className="h-0.5 w-8 bg-sprout-400" />
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sprout-300">
+            Start Today
+          </p>
+          <span className="h-0.5 w-8 bg-sprout-400" />
+        </div>
+
+        <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
           Your Farming Journey Starts Here.
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-green-100/90">
+
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-forest-100/90 md:text-lg">
           Join thousands of farmers who trust FarmEasy for equipment, labour,
           weather, disease detection and government schemes.
         </p>
-        <Link
-          to="/register"
-          className="group mt-10 inline-flex items-center gap-2 rounded-full bg-white px-10 py-4 text-sm font-bold text-green-900 shadow-xl transition-all hover:bg-green-50"
-        >
-          Get Started — It's Free
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            to="/register"
+            className="group inline-flex items-center gap-2 rounded-lg bg-sprout-400 px-8 py-4 text-sm font-semibold text-forest-950 transition-colors hover:bg-sprout-300"
+          >
+            Get Started — It&apos;s Free
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10"
+          >
+            Login to Account
+          </Link>
+        </div>
       </motion.div>
     </section>
   )

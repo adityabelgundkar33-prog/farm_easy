@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* FarmEasy Forest Green scale */
+  --color-forest-950: #0f291a;
+  --color-forest-900: #153824;
+  --color-forest-800: #1d4a30;
+  --color-forest-700: #255c3c;
+  --color-forest-600: #2f724b;
+  --color-forest-100: #e2ede5;
+  --color-forest-50: #f1f6f2;
+
+  /* Sunlit Green-Yellow (paddy & mustard shoot) accent scale */
+  --color-sprout-500: #9ebd1d;
+  --color-sprout-400: #b8d62b;
+  --color-sprout-300: #cde45e;
+  --color-sprout-200: #e1ef9e;
+  --color-sprout-100: #f1f6d3;
+
+  /* Clean natural field neutrals */
+  --color-field-50: #f6f8f2;
+  --color-field-100: #ecf1e5;
+  --color-field-200: #d9e2cd;
+  --color-soil-600: #4c5950;
+  --color-soil-500: #606e64;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: #0f291a;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Subtle terraced farmland contour texture for dark forest-green sections */
+.bg-contour-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b8d62b' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 60 10, 120 70, 260 35'/%3E%3Cpath d='M-20 80 C 50 50, 130 110, 260 75'/%3E%3Cpath d='M-20 120 C 70 90, 140 150, 260 115'/%3E%3Cpath d='M-20 160 C 55 130, 135 190, 260 155'/%3E%3Cpath d='M-20 200 C 65 170, 145 230, 260 195'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 480px 480px;
+}
+
+/* Ultra-subtle diagonal furrow lines for light agricultural sections */
+.bg-furrow-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231d4a30' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M0 24 C 30 16, 90 32, 120 24'/%3E%3Cpath d='M0 64 C 30 56, 90 72, 120 64'/%3E%3Cpath d='M0 104 C 30 96, 90 112, 120 104'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}

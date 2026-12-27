@@ -17,7 +17,14 @@ const InstagramIcon = () => (
   </svg>
 )
 
-const quickLinks = ['Home', 'About', 'Services', 'Information Hub', 'Contact']
+const quickLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Information Hub', href: '#information' },
+  { label: 'Contact', href: '#contact' },
+]
+
 const serviceLinks = [
   'Equipment Rental',
   'Labour Management',
@@ -28,48 +35,63 @@ const serviceLinks = [
 
 function Footer() {
   return (
-    <footer id="contact" className="bg-green-950 text-green-100">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <a href="#home" className="flex items-center gap-2">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-600 text-white">
-                <Sprout className="h-6 w-6" />
+    <footer id="contact" className="relative bg-forest-950 text-forest-100">
+      {/* Crisp green-yellow horizon rule */}
+      <div className="h-1 w-full bg-sprout-400" />
+
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand column */}
+          <div className="lg:col-span-4">
+            <a href="#home" className="inline-flex items-center gap-3 focus:outline-none">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sprout-400 text-forest-950">
+                <Sprout className="h-5 w-5" strokeWidth={2.2} />
               </span>
-              <span className="text-xl font-bold text-white">The FarmEasy</span>
+              <div className="flex flex-col leading-none">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-sprout-300">
+                  The
+                </span>
+                <span className="text-xl font-bold tracking-tight text-white">
+                  Farm<span className="text-sprout-400">Easy</span>
+                </span>
+              </div>
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-green-200/70">
-              Empowering farmers with technology — equipment rental, labour,
-              weather, AI disease detection and government schemes in one place.
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-forest-100/70">
+              Empowering farmers with practical technology — equipment rental,
+              labour, weather, AI disease detection and government schemes in one
+              place.
             </p>
-            <div className="mt-6 flex gap-3">
-              {[FacebookIcon, XIcon, InstagramIcon].map((Icon, i) => (
+            <div className="mt-6 flex gap-2.5">
+              {[
+                { Icon: FacebookIcon, label: 'Facebook' },
+                { Icon: XIcon, label: 'X' },
+                { Icon: InstagramIcon, label: 'Instagram' },
+              ].map(({ Icon, label }) => (
                 <a
-                  key={i}
+                  key={label}
                   href="#"
-                  aria-label="Social link"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-green-900 text-green-200 transition-colors hover:bg-green-600 hover:text-white"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-forest-800 bg-forest-900 text-forest-100 transition-colors hover:border-sprout-400 hover:text-sprout-300"
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon />
                 </a>
               ))}
             </div>
           </div>
 
           {/* Quick links */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-white">
+          <div className="lg:col-span-2 lg:col-start-6">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-sprout-300">
               Quick Links
             </h3>
             <ul className="mt-5 space-y-3">
               {quickLinks.map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <a
-                    href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
-                    className="text-sm text-green-200/70 transition-colors hover:text-white"
+                    href={link.href}
+                    className="text-sm text-forest-100/75 transition-colors hover:text-white"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -77,8 +99,8 @@ function Footer() {
           </div>
 
           {/* Services */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-white">
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-sprout-300">
               Services
             </h3>
             <ul className="mt-5 space-y-3">
@@ -86,7 +108,7 @@ function Footer() {
                 <li key={link}>
                   <a
                     href="#services"
-                    className="text-sm text-green-200/70 transition-colors hover:text-white"
+                    className="text-sm text-forest-100/75 transition-colors hover:text-white"
                   >
                     {link}
                   </a>
@@ -96,29 +118,30 @@ function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-white">
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-sprout-300">
               Contact
             </h3>
-            <ul className="mt-5 space-y-4 text-sm text-green-200/70">
+            <ul className="mt-5 space-y-4 text-sm text-forest-100/75">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sprout-400" />
                 <span>Pune, Maharashtra, India</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-green-400" />
+                <Phone className="h-4 w-4 shrink-0 text-sprout-400" />
                 <span>+91 00000 00000</span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-green-400" />
+                <Mail className="h-4 w-4 shrink-0 text-sprout-400" />
                 <span>support@farmeasy.in</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-green-900 pt-8 text-center text-sm text-green-300/60">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-forest-800 pt-8 text-xs text-forest-100/55 sm:flex-row">
           <p>© {new Date().getFullYear()} The FarmEasy. All rights reserved.</p>
+          <p>Built for Indian Agriculture</p>
         </div>
       </div>
     </footer>

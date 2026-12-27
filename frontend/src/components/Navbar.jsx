@@ -15,32 +15,55 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 36)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-stone-200'
-          : 'bg-transparent'
+        scrolled || menuOpen
+          ? 'border-b border-field-200 bg-white/95 shadow-xs backdrop-blur-md'
+          : 'border-b border-white/10 bg-forest-950/20 backdrop-blur-[2px]'
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-800 text-white">
-            <Sprout className="h-6 w-6" />
-          </span>
+        {/* Brand */}
+        <a href="#home" className="group flex items-center gap-3 focus:outline-none">
           <span
-            className={`text-xl font-bold tracking-tight transition-colors ${
-              scrolled ? 'text-green-900' : 'text-white'
+            className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-300 ${
+              scrolled || menuOpen
+                ? 'bg-forest-800 text-sprout-300'
+                : 'bg-sprout-400 text-forest-950'
             }`}
           >
-            The FarmEasy
+            <Sprout className="h-5 w-5" strokeWidth={2.2} />
           </span>
+          <div className="flex flex-col leading-none">
+            <span
+              className={`text-[10px] font-semibold uppercase tracking-[0.22em] transition-colors ${
+                scrolled || menuOpen ? 'text-forest-600' : 'text-sprout-300'
+              }`}
+            >
+              The
+            </span>
+            <span
+              className={`text-xl font-bold tracking-tight transition-colors ${
+                scrolled || menuOpen ? 'text-forest-950' : 'text-white'
+              }`}
+            >
+              Farm
+              <span
+                className={
+                  scrolled || menuOpen ? 'text-forest-600' : 'text-sprout-400'
+                }
+              >
+                Easy
+              </span>
+            </span>
+          </div>
         </a>
 
         {/* Desktop links */}
@@ -49,8 +72,10 @@ function Navbar() {
             <li key={link.label}>
               <a
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-green-500 ${
-                  scrolled ? 'text-stone-700' : 'text-white/90'
+                className={`relative py-1 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-sprout-400 after:transition-all after:duration-200 hover:after:w-full ${
+                  scrolled
+                    ? 'text-soil-600 hover:text-forest-950'
+                    : 'text-white/90 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -59,13 +84,13 @@ function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop buttons */}
+        {/* Desktop auth actions */}
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             to="/login"
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
               scrolled
-                ? 'text-green-800 hover:bg-green-50'
+                ? 'text-forest-900 hover:bg-forest-50'
                 : 'text-white hover:bg-white/10'
             }`}
           >
@@ -73,19 +98,26 @@ function Navbar() {
           </Link>
           <Link
             to="/register"
-            className="rounded-full bg-green-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700"
+            className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${
+              scrolled
+                ? 'bg-forest-800 text-white hover:bg-forest-700'
+                : 'bg-sprout-400 text-forest-950 hover:bg-sprout-300'
+            }`}
           >
             Get Started
           </Link>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className={`rounded-lg p-2 lg:hidden ${
-            scrolled ? 'text-green-900' : 'text-white'
+          className={`rounded-lg p-2 transition-colors lg:hidden ${
+            scrolled || menuOpen
+              ? 'text-forest-950 hover:bg-forest-50'
+              : 'text-white hover:bg-white/10'
           }`}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -93,34 +125,36 @@ function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="border-t border-stone-200 bg-white px-6 pb-6 pt-4 lg:hidden">
-          <ul className="flex flex-col gap-4">
+        <div className="border-t border-field-200 bg-white px-6 pb-6 pt-3 lg:hidden">
+          <ul className="divide-y divide-field-100">
             {navLinks.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block text-base font-medium text-stone-800 hover:text-green-600"
+                  className="block py-3 text-base font-medium text-forest-950 transition-colors hover:text-forest-600"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
-            <li className="mt-2 flex gap-3">
-              <Link
-                to="/login"
-                className="flex-1 rounded-full border border-green-700 px-5 py-2.5 text-center text-sm font-semibold text-green-800"
-              >
-                Login
-              </Link>
-              <Link
-                to="/register"
-                className="flex-1 rounded-full bg-green-600 px-5 py-2.5 text-center text-sm font-semibold text-white"
-              >
-                Get Started
-              </Link>
-            </li>
           </ul>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <Link
+              to="/login"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg border border-forest-800 px-4 py-2.5 text-center text-sm font-semibold text-forest-900 transition-colors hover:bg-forest-50"
+            >
+              Login
+            </Link>
+            <Link
+              to="/register"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg bg-forest-800 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-forest-700"
+            >
+              Get Started
+            </Link>
+          </div>
         </div>
       )}
     </header>
