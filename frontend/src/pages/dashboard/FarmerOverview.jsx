@@ -1,22 +1,29 @@
-import { motion } from 'framer-motion'
-import { Link, useParams } from 'react-router-dom'
+import { motion } from "framer-motion";
+import { Link, useParams } from "react-router-dom";
 import {
-  Tractor, Users, CalendarCheck, Bell, CloudSun, ScanSearch,
-  Landmark, ArrowRight, BookOpen,
-} from 'lucide-react'
-import StatCard from '../../components/dashboard/StatCard'
+  Tractor,
+  Users,
+  CalendarCheck,
+  Bell,
+  CloudSun,
+  ScanSearch,
+  Landmark,
+  ArrowRight,
+  BookOpen,
+} from "lucide-react";
+import StatCard from "../../components/dashboard/StatCard";
 
 const quickActions = [
-  { slug: 'equipment', label: 'Find Equipment', icon: Tractor },
-  { slug: 'labour', label: 'Find Labour', icon: Users },
-  { slug: 'schemes', label: 'Government Schemes', icon: Landmark },
-  { slug: 'weather', label: 'Check Weather', icon: CloudSun },
-  { slug: 'disease', label: 'Detect Plant Disease', icon: ScanSearch },
-]
+  { slug: "equipment", label: "Find Equipment", icon: Tractor },
+  { slug: "labour", label: "Find Labour", icon: Users },
+  { slug: "schemes", label: "Government Schemes", icon: Landmark },
+  { slug: "weather", label: "Check Weather", icon: CloudSun },
+  { slug: "disease", label: "Detect Plant Disease", icon: ScanSearch },
+];
 
 function FarmerOverview() {
-  const { role } = useParams()
-  const base = `/dashboard/${role}`
+  const { role } = useParams();
+  const base = `/dashboard/${role}`;
 
   return (
     <div className="space-y-8">
@@ -29,7 +36,14 @@ function FarmerOverview() {
         <p className="text-sm font-semibold uppercase tracking-widest text-green-200">
           Welcome back!
         </p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Hello, Farmer 👋</h1>
+        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+          Hello, Farmer{" "}
+          <img
+            src="/welcome.png"
+            alt="Welcome"
+            className="w-40 h-40 inline ml-5 pb-10 object-contain"
+          />
+        </h1>
         <p className="mt-3 max-w-xl text-green-100/90">
           Check today's weather, browse equipment and labour near you, and keep
           your crops healthy with AI disease detection.
@@ -38,10 +52,30 @@ function FarmerOverview() {
 
       {/* Stat cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard icon={CalendarCheck} title="My Bookings" hint="Active & past bookings" accent="green" />
-        <StatCard icon={Tractor} title="Available Equipment" hint="Rentable near you" accent="amber" />
-        <StatCard icon={Users} title="Available Labour" hint="Skilled workers" accent="blue" />
-        <StatCard icon={Bell} title="Unread Notifications" hint="Booking & scheme alerts" accent="purple" />
+        <StatCard
+          icon={CalendarCheck}
+          title="My Bookings"
+          hint="Active & past bookings"
+          accent="green"
+        />
+        <StatCard
+          icon={Tractor}
+          title="Available Equipment"
+          hint="Rentable near you"
+          accent="amber"
+        />
+        <StatCard
+          icon={Users}
+          title="Available Labour"
+          hint="Skilled workers"
+          accent="blue"
+        />
+        <StatCard
+          icon={Bell}
+          title="Unread Notifications"
+          hint="Booking & scheme alerts"
+          accent="purple"
+        />
       </div>
 
       {/* Quick actions */}
@@ -71,14 +105,21 @@ function FarmerOverview() {
         <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-green-950">Recent Bookings</h3>
-            <Link to={`${base}/bookings`} className="flex items-center gap-1 text-sm font-medium text-green-700 hover:underline">
+            <Link
+              to={`${base}/bookings`}
+              className="flex items-center gap-1 text-sm font-medium text-green-700 hover:underline"
+            >
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-stone-300 py-10 text-center">
             <CalendarCheck className="h-10 w-10 text-stone-300" />
-            <p className="mt-3 text-sm font-medium text-stone-500">No bookings yet</p>
-            <p className="text-xs text-stone-400">Your equipment and labour bookings will appear here.</p>
+            <p className="mt-3 text-sm font-medium text-stone-500">
+              No bookings yet
+            </p>
+            <p className="text-xs text-stone-400">
+              Your equipment and labour bookings will appear here.
+            </p>
           </div>
         </div>
 
@@ -104,8 +145,12 @@ function FarmerOverview() {
         <div className="flex items-center gap-4">
           <BookOpen className="h-8 w-8 shrink-0 text-green-700" />
           <div>
-            <h3 className="font-bold text-green-950">Featured: Information Hub</h3>
-            <p className="text-sm text-stone-600">Expert articles on crop care and modern farming.</p>
+            <h3 className="font-bold text-green-950">
+              Featured: Information Hub
+            </h3>
+            <p className="text-sm text-stone-600">
+              Expert articles on crop care and modern farming.
+            </p>
           </div>
         </div>
         <Link
@@ -116,7 +161,7 @@ function FarmerOverview() {
         </Link>
       </div>
     </div>
-  )
+  );
 }
 
-export default FarmerOverview
+export default FarmerOverview;
